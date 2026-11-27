@@ -8,7 +8,7 @@
           Let's Talk Fashion! 💗
         </h2>
 
-        <form id="contactForm" class="space-y-5">
+        <form id="contactForm" action="/api/contact" method="POST">
 
           <div>
             <label for="name" class="mb-2 block font-medium">Name</label>
@@ -40,7 +40,17 @@
                      focus:border-[#8E1EA2] focus:ring-2
                      focus:ring-[#ED96D7]/40 dark:bg-[#160d19]"></textarea>
           </div>
-
+          
+      <div class="honeypot" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+        />
+       </div>
           <button type="submit" class="btn-primary w-full">
             Send Message
           </button>
@@ -50,3 +60,13 @@
         </form>
       </div>
     </section>
+
+    <style>.honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+</style>

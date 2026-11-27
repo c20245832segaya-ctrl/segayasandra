@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 console.log("GSAP version", gsap.version);
 
+if (document.querySelector("#hero")) {
  // STEP 3
       gsap.registerPlugin(ScrollTrigger);
       gsap.from("#services", {
@@ -14,7 +15,6 @@ console.log("GSAP version", gsap.version);
         scrollTrigger: {
           trigger: "#services",
           start: "top 80%",
-          markers: true,
           toggleActions: "play none none reverse",
         },
       });
@@ -71,8 +71,7 @@ console.log("GSAP version", gsap.version);
       start: "top top",
       end: "+=500",
       pin: true,
-      pinSpacing: true,
-      markers: true
+      pinSpacing: true
     });
 
     // HERO BADGE ANIMATION
@@ -224,47 +223,33 @@ console.log("GSAP version", gsap.version);
       ease: "power2.out"
     });
 
-    // DARK MODE BUTTON
-    const toggleButton = document.querySelector("#toggledark");
-
-    toggleButton.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-
-      gsap.fromTo(
-        toggleButton,
-        { rotation: 0 },
-        {
-          rotation: 360,
-          duration: 0.5,
-          ease: "power2.out",
-          onComplete: () => {
-            gsap.set(toggleButton, { rotation: 0 });
-          }
-        }
-      );
-    });
-
     // REPLAY INTRO ANIMATION
-    document.querySelector("#replayTimeline").addEventListener("click", () => {
-      playIntroTimeline();
-    });
+    const replayButton = document.querySelector("#replayTimeline");
+    if (replayButton) {
+      replayButton.addEventListener("click", () => {
+        playIntroTimeline();
+      });
+    }
+}
 
-    // DEMO CONTACT FORM
-    document.querySelector("#contactForm").addEventListener("submit", (event) => {
-      event.preventDefault();
+// DARK MODE BUTTON
+const toggleButton = document.querySelector("#toggledark");
 
-      document.querySelector("#formStatus").textContent =
-        "Thank you! This demo form does not send messages to a server.";
+if (toggleButton) {
+  toggleButton.addEventListener("click", () => {
+    document.documentElement.classList.toggle("dark");
 
-      gsap.fromTo(
-        "#formStatus",
-        { opacity: 0, y: 8 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          ease: "power2.out"
+    gsap.fromTo(
+      toggleButton,
+      { rotation: 0 },
+      {
+        rotation: 360,
+        duration: 0.5,
+        ease: "power2.out",
+        onComplete: () => {
+          gsap.set(toggleButton, { rotation: 0 });
         }
-      );
-    });
- 
+      }
+    );
+  });
+}
